@@ -56,6 +56,10 @@ determination. The bands are not benchmarked against a population of companies.
 
 ## Changelog
 
+- **v1.1.5 (2026-12-07):** Shareable-link and discoverability metadata — no change to the statements,
+  scoring or bands, and nothing new is loaded or sent. Added a page description plus Open Graph and
+  Twitter Card meta tags so a shared link shows a clean title and description preview, and a canonical
+  URL for search engines.
 - **v1.1.4 (2026-12-07):** Usability and reporting round — no change to the statements, scoring or
   bands. A "Copy results as text" button puts a plain-text summary (per-domain scores and the
   statements marked low) on the clipboard, ready to paste into an email, a report, or the Campus Prompt

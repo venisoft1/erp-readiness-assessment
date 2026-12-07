@@ -1,6 +1,6 @@
 {
   "name": "ERP Readiness Assessment",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "intro": "Thirty-one statements in six domains. Score each one and get a prioritized, domain-by-domain action summary. Everything runs in this page; nothing is sent or stored.",
   "scale": [
     { "value": 0, "label": "Not in place" },

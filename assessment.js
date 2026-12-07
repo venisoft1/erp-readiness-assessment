@@ -5,6 +5,12 @@ function questionText(q) {
   return typeof q === 'string' ? q : q.text
 }
 
+function prefersReducedMotion() {
+  return typeof window !== 'undefined' && window.matchMedia
+    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    : false
+}
+
 function score(assessment, answers) {
   const domains = assessment.domains.map((d) => {
     const sum = d.questions.reduce((s, _, i) => s + (answers[`${d.id}-${i}`] ?? 0), 0)
@@ -24,13 +30,107 @@ function score(assessment, answers) {
   return { domains, overall, band, criticalGaps }
 }
 
+function showResults(assessment, answers, results) {
+  const r = score(assessment, answers)
+
+  const org = (document.getElementById('org') || {}).value || ''
+  const date = (document.getElementById('date') || {}).value || ''
+
+  results.innerHTML = ''
+
+  const title = document.createElement('h2')
+  title.id = 'rtitle'
+  title.tabIndex = -1
+  title.textContent = 'Your results'
+  results.appendChild(title)
+
+  const head = document.createElement('div')
+  head.className = 'rhead'
+  const h = document.createElement('p')
+  h.className = 'rmeta'
+  h.textContent = [org ? org : 'ERP Readiness Assessment', date].filter(Boolean).join(' · ')
+  head.appendChild(h)
+  results.appendChild(head)
+
+  const summary = document.createElement('div')
+  summary.innerHTML =
+    `<p>Overall readiness</p><div class="score">${r.overall}<small> / 100</small></div>` +
+    `<h3>${r.band.name}</h3><p>${r.band.text}</p>`
+  results.appendChild(summary)
+
+  const lowest = r.domains.reduce((a, b) => (b.score < a.score ? b : a))
+  if (assessment.floorNote) {
+    const floor = document.createElement('div')
+    floor.className = 'note'
+    floor.innerHTML = `<p><strong>Weakest domain:</strong> ${lowest.name} — ${lowest.score}. ${assessment.floorNote}</p>`
+    results.appendChild(floor)
+  }
+
+  if (r.criticalGaps.length) {
+    const cg = document.createElement('div')
+    cg.className = 'critgap'
+    cg.innerHTML =
+      `<h3>Critical foundations not yet in place (${r.criticalGaps.length})</h3>` +
+      '<p>Address these first — a strong overall score can hide a single weak foundation.</p><ul>' +
+      r.criticalGaps.map((g) => `<li><strong>${g.domain}:</strong> ${g.text}</li>`).join('') +
+      '</ul>'
+    results.appendChild(cg)
+  }
+
+  const table = document.createElement('table')
+  table.innerHTML =
+    '<caption>Readiness by domain</caption>' +
+    '<thead><tr><th scope="col">Domain</th><th scope="col">Score</th><th scope="col">First action</th></tr></thead><tbody>' +
+    r.domains
+      .map(
+        (d) =>
+          `<tr><th scope="row">${d.name}</th><td><span class="bar" aria-hidden="true"><span style="width:${d.score}%"></span></span> ${d.score}</td><td>${d.recommendation}</td></tr>`,
+      )
+      .join('') +
+    '</tbody>'
+  const tableWrap = document.createElement('div')
+  tableWrap.className = 'tablewrap'
+  tableWrap.appendChild(table)
+  results.appendChild(tableWrap)
+
+  const priority = r.domains.filter((d) => d.score < 70).sort((a, b) => a.score - b.score)
+  if (priority.length) {
+    const pr = document.createElement('div')
+    pr.className = 'priority'
+    pr.innerHTML =
+      '<h3>Where to start</h3><ol>' +
+      priority.map((d) => `<li><strong>${d.name} (${d.score}):</strong> ${d.recommendation}</li>`).join('') +
+      '</ol>'
+    results.appendChild(pr)
+  }
+
+  if (assessment.methodology || assessment.limitations) {
+    const note = document.createElement('div')
+    note.className = 'note'
+    note.innerHTML =
+      (assessment.methodology ? `<p><strong>Method:</strong> ${assessment.methodology}</p>` : '') +
+      (assessment.limitations ? `<p>${assessment.limitations}</p>` : '')
+    results.appendChild(note)
+  }
+
+  const print = document.createElement('p')
+  print.innerHTML = '<button type="button" onclick="window.print()">Print or save as PDF</button>'
+  results.appendChild(print)
+
+  results.hidden = false
+  title.focus()
+  results.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+}
+
 function render(assessment) {
   const form = document.getElementById('form')
   const go = document.getElementById('go')
   const left = document.getElementById('left')
   const results = document.getElementById('results')
   const answers = {}
-  const total = assessment.domains.reduce((n, d) => n + d.questions.length, 0)
+  const keys = []
+  assessment.domains.forEach((d) => d.questions.forEach((_, i) => keys.push(`${d.id}-${i}`)))
+  const total = keys.length
 
   // Optional organization / date header (used only in the printed summary).
   const meta = document.createElement('div')
@@ -40,6 +140,14 @@ function render(assessment) {
     '<label>Date <input id="date" type="date"></label>'
   form.appendChild(meta)
 
+  // Explain what a "critical" statement means, in the page rather than only in a tooltip.
+  if (assessment.criticalNote) {
+    const note = document.createElement('p')
+    note.className = 'formnote'
+    note.textContent = assessment.criticalNote
+    form.appendChild(note)
+  }
+
   for (const d of assessment.domains) {
     const box = document.createElement('section')
     box.className = 'domain'
@@ -47,7 +155,7 @@ function render(assessment) {
     d.questions.forEach((q, i) => {
       const key = `${d.id}-${i}`
       const fs = document.createElement('fieldset')
-      const crit = q && q.critical ? ' <span class="crit" title="A foundation other work depends on">critical</span>' : ''
+      const crit = q && q.critical ? ' <span class="crit">critical</span>' : ''
       const help = q && (q.why || q.evidence)
         ? `<details class="help"><summary>Why this matters</summary>${
             q.why ? `<p><strong>Why:</strong> ${q.why}</p>` : ''
@@ -63,8 +171,7 @@ function render(assessment) {
         if (e.target.name !== key) return
         answers[key] = Number(e.target.value)
         const n = Object.keys(answers).length
-        go.disabled = n < total
-        left.textContent = n < total ? `${total - n} statements remaining` : 'Ready — show results'
+        left.textContent = n < total ? `${total - n} statements remaining` : 'All statements answered — select “Show results”.'
         results.hidden = true
       })
       box.appendChild(fs)
@@ -74,84 +181,19 @@ function render(assessment) {
   left.textContent = `${total} statements remaining`
 
   go.addEventListener('click', () => {
-    const r = score(assessment, answers)
-
-    const org = (document.getElementById('org') || {}).value || ''
-    const date = (document.getElementById('date') || {}).value || ''
-
-    results.innerHTML = ''
-
-    const head = document.createElement('div')
-    head.className = 'rhead'
-    const h = document.createElement('p')
-    h.className = 'rmeta'
-    h.textContent = [org ? org : 'ERP Readiness Assessment', date].filter(Boolean).join(' · ')
-    head.appendChild(h)
-    results.appendChild(head)
-
-    const summary = document.createElement('div')
-    summary.innerHTML =
-      `<p>Overall readiness</p><div class="score">${r.overall}<small> / 100</small></div>` +
-      `<h2>${r.band.name}</h2><p>${r.band.text}</p>`
-    results.appendChild(summary)
-
-    const lowest = r.domains.reduce((a, b) => (b.score < a.score ? b : a))
-    if (assessment.floorNote) {
-      const floor = document.createElement('div')
-      floor.className = 'note'
-      floor.innerHTML = `<p><strong>Weakest domain:</strong> ${lowest.name} — ${lowest.score}. ${assessment.floorNote}</p>`
-      results.appendChild(floor)
+    const missing = keys.find((k) => !(k in answers))
+    if (missing) {
+      const n = Object.keys(answers).length
+      left.textContent = `${total - n} statements still need an answer — moved to the next one.`
+      const input = form.querySelector(`input[name="${missing}"]`)
+      if (input) {
+        const fsEl = input.closest('fieldset')
+        if (fsEl) fsEl.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' })
+        input.focus()
+      }
+      return
     }
-
-    if (r.criticalGaps.length) {
-      const cg = document.createElement('div')
-      cg.className = 'critgap'
-      cg.innerHTML =
-        `<h3>Critical foundations not yet in place (${r.criticalGaps.length})</h3>` +
-        '<p>Address these first — a strong overall score can hide a single weak foundation.</p><ul>' +
-        r.criticalGaps.map((g) => `<li><strong>${g.domain}:</strong> ${g.text}</li>`).join('') +
-        '</ul>'
-      results.appendChild(cg)
-    }
-
-    const table = document.createElement('table')
-    table.innerHTML =
-      '<thead><tr><th>Domain</th><th>Score</th><th>First action</th></tr></thead><tbody>' +
-      r.domains
-        .map(
-          (d) =>
-            `<tr><td>${d.name}</td><td><span class="bar"><span style="width:${d.score}%"></span></span> ${d.score}</td><td>${d.recommendation}</td></tr>`,
-        )
-        .join('') +
-      '</tbody>'
-    results.appendChild(table)
-
-    const priority = r.domains.filter((d) => d.score < 70).sort((a, b) => a.score - b.score)
-    if (priority.length) {
-      const pr = document.createElement('div')
-      pr.className = 'priority'
-      pr.innerHTML =
-        '<h3>Where to start</h3><ol>' +
-        priority.map((d) => `<li><strong>${d.name} (${d.score}):</strong> ${d.recommendation}</li>`).join('') +
-        '</ol>'
-      results.appendChild(pr)
-    }
-
-    if (assessment.methodology || assessment.limitations) {
-      const note = document.createElement('div')
-      note.className = 'note'
-      note.innerHTML =
-        (assessment.methodology ? `<p><strong>Method:</strong> ${assessment.methodology}</p>` : '') +
-        (assessment.limitations ? `<p>${assessment.limitations}</p>` : '')
-      results.appendChild(note)
-    }
-
-    const print = document.createElement('p')
-    print.innerHTML = '<button type="button" onclick="window.print()">Print or save as PDF</button>'
-    results.appendChild(print)
-
-    results.hidden = false
-    results.scrollIntoView({ behavior: 'smooth' })
+    showResults(assessment, answers, results)
   })
 }
 

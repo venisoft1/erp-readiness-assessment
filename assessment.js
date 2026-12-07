@@ -90,6 +90,9 @@ function showResults(assessment, answers, results) {
     '</tbody>'
   const tableWrap = document.createElement('div')
   tableWrap.className = 'tablewrap'
+  tableWrap.tabIndex = 0
+  tableWrap.setAttribute('role', 'region')
+  tableWrap.setAttribute('aria-label', 'Readiness by domain (scrollable)')
   tableWrap.appendChild(table)
   results.appendChild(tableWrap)
 

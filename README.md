@@ -56,13 +56,19 @@ determination. The bands are not benchmarked against a population of companies.
 
 ## Changelog
 
+- **v1.1.2 (2026-12-07):** Follow-up accessibility fixes — the keyboard-focus outline now uses the
+  high-contrast teal (the earlier aqua outline was below a 3:1 contrast ratio), and the results table's
+  horizontal-scroll region is keyboard-focusable and labelled. No change to the statements, scoring or
+  bands.
 - **v1.1.1 (2026-12-07):** Accessibility and usability pass — no change to the statements, scoring or
   bands. Darker form-control and answer-chip borders and a darker "critical" badge for stronger colour
   contrast; the meaning of a "critical" statement is now shown in the page rather than only in a
   tooltip; visible keyboard-focus outlines and a highlight on the selected answer; results now open on
   a focusable heading, respect reduced-motion preferences, and the results table carries a caption and
-  proper row and column headers; and the "Show results" button now moves to the first unanswered
-  statement instead of staying disabled. (Usability improvements; not an audited conformance claim.)
+  proper row and column headers; the "Show results" button now moves to the first unanswered statement
+  instead of staying disabled; the page reflows without a horizontal scrollbar on very narrow screens;
+  and the footer links the Campus Prompt Pack. (Usability improvements; not an audited conformance
+  claim.)
 - **v1.1.0 (2026-12-07):** Added a technology-and-integration domain; expanded to thirty-one
   statements across six domains; added per-statement "why / looks like" guidance, critical-foundation
   flags, a weakest-domain highlight and a prioritized action list. Domain coverage was cross-checked

@@ -41,6 +41,14 @@ the overall score, and the weakest domain is highlighted separately.
 All wording, domains, scoring scale, bands and recommendations are in `assessment.json`. Edit that
 file to translate the assessment or add domains; `assessment.js` needs no change.
 
+## For teaching
+
+[`TEACHING-PROMPTS.md`](TEACHING-PROMPTS.md) is a **Campus Prompt Pack** — a set of copy-paste prompts
+that turn the AI assistant your school already licenses into a readiness tutor, a planning assistant,
+and classroom activities (interpret a result, Socratic coaching, draft a planning artifact, generate a
+fictional case company, build a lesson, or quiz). No software, no account, no API key, and nothing is
+sent beyond what you paste into your institution's approved AI. CC BY 4.0.
+
 ## Limitations
 
 A structured planning and discussion tool, not an audit, certification, legal opinion or compliance

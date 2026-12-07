@@ -56,6 +56,11 @@ determination. The bands are not benchmarked against a population of companies.
 
 ## Changelog
 
+- **v1.1.3 (2026-12-07):** Presentation and print pass — no change to the statements, scoring or bands.
+  Printing (or "save as PDF") now outputs the results report on its own instead of the blank
+  questionnaire; a completion progress bar accompanies the "statements remaining" count; the header
+  states the tool's plain properties (vendor-neutral, no sign-up, nothing leaves the browser, open
+  source, framework-linked); and minor results spacing and label polish.
 - **v1.1.2 (2026-12-07):** Follow-up accessibility fixes — the keyboard-focus outline now uses the
   high-contrast teal (the earlier aqua outline was below a 3:1 contrast ratio), and the results table's
   horizontal-scroll region is keyboard-focusable and labelled. No change to the statements, scoring or

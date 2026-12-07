@@ -54,7 +54,7 @@ function showResults(assessment, answers, results) {
 
   const summary = document.createElement('div')
   summary.innerHTML =
-    `<p>Overall readiness</p><div class="score">${r.overall}<small> / 100</small></div>` +
+    `<p class="score-label">Overall readiness</p><div class="score">${r.overall}<small> / 100</small></div>` +
     `<h3>${r.band.name}</h3><p>${r.band.text}</p>`
   results.appendChild(summary)
 
@@ -130,6 +130,7 @@ function render(assessment) {
   const go = document.getElementById('go')
   const left = document.getElementById('left')
   const results = document.getElementById('results')
+  const progFill = document.querySelector('#prog > span')
   const answers = {}
   const keys = []
   assessment.domains.forEach((d) => d.questions.forEach((_, i) => keys.push(`${d.id}-${i}`)))
@@ -175,6 +176,7 @@ function render(assessment) {
         answers[key] = Number(e.target.value)
         const n = Object.keys(answers).length
         left.textContent = n < total ? `${total - n} statements remaining` : 'All statements answered — select “Show results”.'
+        if (progFill) progFill.style.width = `${Math.round((n / total) * 100)}%`
         results.hidden = true
       })
       box.appendChild(fs)

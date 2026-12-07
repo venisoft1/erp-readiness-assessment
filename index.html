@@ -52,17 +52,38 @@
   .priority { margin-top: 16px; }
   .priority ol { margin: 6px 0 0; padding-left: 20px; }
   .note { margin-top: 16px; font-size: .82rem; color: #5b6470; border-top: 1px solid var(--line); padding-top: 12px; }
+  .diffs { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 16px 0 0; padding: 0; font-size: .82rem; }
+  .diffs li { position: relative; padding-left: 17px; }
+  .diffs li::before { content: "\2713"; position: absolute; left: 0; color: var(--brass); font-weight: 700; }
+  #progwrap { margin: 2px 0 10px; }
+  #prog { height: 8px; background: var(--line); border-radius: 5px; overflow: hidden; max-width: 320px; }
+  #prog > span { display: block; height: 100%; width: 0; background: var(--aqua); transition: width .15s ease; }
+  .score-label { text-transform: uppercase; letter-spacing: .05em; font-size: .78rem; font-weight: 700; color: #5b6470; margin: 4px 0 0; }
   footer { font-size: .8rem; color: #5b6470; max-width: 880px; margin: 0 auto; padding: 0 16px 32px; }
-  @media print { button, .opts, .help, .meta input, #left { display: none; } header { background: #fff; color: var(--ink); } }
+  @media (prefers-reduced-motion: reduce) { #prog > span { transition: none; } }
+  @media print {
+    #form, #progwrap, #go, #left, #intro, .diffs, button { display: none; }
+    header, main { padding: 0 16px; }
+    header { background: #fff; color: var(--ink); }
+    #results { border: 0; padding: 0; margin: 12px 0 0; }
+  }
 </style>
 </head>
 <body>
 <header><div>
   <h1>ERP Readiness Assessment</h1>
   <p id="intro">Thirty-one statements in six domains. Score each one and get a prioritized, domain-by-domain action summary. Everything runs in this page; nothing is sent or stored.</p>
+  <ul class="diffs">
+    <li>Vendor-neutral</li>
+    <li>No sign-up or email</li>
+    <li>Nothing you enter leaves your browser</li>
+    <li>Open source (MIT) &mdash; fork and adapt it</li>
+    <li>Built on the DRM Success Framework</li>
+  </ul>
 </div></header>
 <main>
   <form id="form"></form>
+  <div id="progwrap" aria-hidden="true"><div id="prog"><span></span></div></div>
   <p><button id="go">Show results</button> <span id="left" role="status"></span></p>
   <section id="results" role="region" aria-labelledby="rtitle" hidden></section>
 </main>

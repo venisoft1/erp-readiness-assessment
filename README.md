@@ -12,7 +12,7 @@ deeper per-statement guidance, and a richer report (see the changelog below).
 
 ## Run it
 
-- **Online:** https://drmsolutions.us/readiness
+- **Online:** https://venisoft1.github.io/erp-readiness-assessment/ (GitHub Pages — this version)
 - **Locally:** download this repository, then in its folder run `python -m http.server 8000` and open
   http://localhost:8000. (Opening `index.html` directly from disk will not load `assessment.json`.)
 - **Your own copy:** fork the repository and enable GitHub Pages on the `main` branch.
@@ -56,6 +56,14 @@ determination. The bands are not benchmarked against a population of companies.
 
 ## Changelog
 
+- **v1.1.4 (2026-12-07):** Usability and reporting round — no change to the statements, scoring or
+  bands. A "Copy results as text" button puts a plain-text summary (per-domain scores and the
+  statements marked low) on the clipboard, ready to paste into an email, a report, or the Campus Prompt
+  Pack; the copy stays on your device. A "Jump to a domain" navigation and a per-domain answered count
+  help on the long form. The results table colour-codes each domain's score bar by the same thresholds
+  as the bands (the number is still the value). Printing now outputs the results report when results
+  are showing and a blank worksheet otherwise, with colours preserved in the PDF. The online link now
+  points to the GitHub Pages copy of this version.
 - **v1.1.3 (2026-12-07):** Presentation and print pass — no change to the statements, scoring or bands.
   Printing (or "save as PDF") now outputs the results report on its own instead of the blank
   questionnaire; a completion progress bar accompanies the "statements remaining" count; the header

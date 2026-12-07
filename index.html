@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ERP Readiness Assessment</title>
 <style>
-  :root { --teal: #0E4A4E; --brass: #B5883C; --ink: #22262C; --mist: #F4F6F5; --line: #d5dddc; }
+  :root { --teal: #0E4A4E; --brass: #B5883C; --ink: #22262C; --mist: #F4F6F5; --line: #d5dddc; --aqua: #5FA3A0; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--mist); line-height: 1.5; }
   header { background: var(--teal); color: var(--mist); padding: 32px 16px; }
@@ -13,28 +13,44 @@
   main { padding: 24px 16px 48px; }
   h1 { margin: 0 0 8px; font-size: 1.9rem; }
   h2 { color: var(--teal); margin: 0 0 4px; font-size: 1.2rem; }
+  h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: 14px; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
+  .meta label { display: flex; flex-direction: column; font-size: .85rem; font-weight: 600; color: #5b6470; gap: 4px; }
+  .meta input { font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 7px; min-width: 220px; }
   .domain { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-bottom: 18px; }
   .desc { color: #5b6470; margin: 0 0 12px; font-size: .92rem; }
   fieldset { border: 0; border-top: 1px solid var(--line); padding: 14px 0 6px; margin: 0; }
   legend { font-weight: 600; padding: 0; }
+  .crit { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #fff; background: var(--brass); border-radius: 5px; padding: 1px 6px; vertical-align: middle; }
   .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .opts label { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: .9rem; cursor: pointer; }
   .opts input { accent-color: var(--teal); }
+  .help { margin-top: 10px; font-size: .88rem; color: #5b6470; }
+  .help summary { cursor: pointer; color: var(--teal); font-weight: 600; }
+  .help p { margin: 6px 0 0; }
   button { background: var(--teal); color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font-weight: 600; cursor: pointer; }
   button:disabled { opacity: .5; cursor: not-allowed; }
   #results { background: #fff; border: 2px solid var(--brass); border-radius: 10px; padding: 20px; margin-top: 24px; }
+  .rmeta { font-weight: 700; color: var(--teal); margin: 0 0 8px; }
   .score { font-size: 2.6rem; font-weight: 800; color: var(--teal); }
+  .critgap { background: #fbf4e7; border: 1px solid var(--brass); border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+  .critgap h3 { color: #8a6626; }
+  .critgap ul { margin: 6px 0 0; padding-left: 20px; }
   table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .92rem; }
   th, td { text-align: left; border-bottom: 1px solid var(--line); padding: 8px 6px; vertical-align: top; }
+  .bar { display: inline-block; width: 90px; height: 8px; background: var(--line); border-radius: 5px; overflow: hidden; vertical-align: middle; margin-right: 6px; }
+  .bar > span { display: block; height: 100%; background: var(--aqua); }
+  .priority { margin-top: 16px; }
+  .priority ol { margin: 6px 0 0; padding-left: 20px; }
+  .note { margin-top: 16px; font-size: .82rem; color: #5b6470; border-top: 1px solid var(--line); padding-top: 12px; }
   footer { font-size: .8rem; color: #5b6470; max-width: 880px; margin: 0 auto; padding: 0 16px 32px; }
-  @media print { button, .opts { display: none; } }
+  @media print { button, .opts, .help, .meta input { display: none; } header { background: #fff; color: var(--ink); } }
 </style>
 </head>
 <body>
 <header><div>
   <h1>ERP Readiness Assessment</h1>
-  <p>Fifteen statements in five domains. Score each one and get a domain-by-domain action summary.
-  Everything runs in this page; nothing is sent or stored.</p>
+  <p id="intro">Thirty-one statements in six domains. Score each one and get a prioritized, domain-by-domain action summary. Everything runs in this page; nothing is sent or stored.</p>
 </div></header>
 <main>
   <form id="form"></form>

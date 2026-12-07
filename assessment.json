@@ -1,6 +1,7 @@
 {
   "name": "ERP Readiness Assessment",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "intro": "Thirty-one statements in six domains. Score each one and get a prioritized, domain-by-domain action summary. Everything runs in this page; nothing is sent or stored.",
   "scale": [
     { "value": 0, "label": "Not in place" },
     { "value": 1, "label": "Starting" },
@@ -9,20 +10,25 @@
   ],
   "bands": [
     { "min": 85, "name": "Advanced readiness", "text": "The foundations are strong. Validate the remaining gaps before entering a formal project gate." },
-    { "min": 70, "name": "Prepared with gaps", "text": "The organization has a workable base, but targeted actions should precede design and configuration." },
+    { "min": 70, "name": "Prepared with gaps", "text": "A workable base. Targeted actions should precede design and configuration — or proceed on a conditional go, with a named owner and a date for each open gap." },
     { "min": 40, "name": "Developing readiness", "text": "Several foundations are emerging. Close the lowest-scoring domains before committing to delivery dates." },
     { "min": 0, "name": "Foundation needed", "text": "Core prerequisites are not yet consistent. Begin with governance, ownership, and a focused readiness plan." }
   ],
+  "criticalNote": "A few statements are marked critical: they are foundations other work depends on. If any is scored 0 or 1, it is listed as a critical gap regardless of the overall score, because a strong average can hide a single weak foundation.",
+  "floorNote": "In an integrated system, one weak domain tends to constrain the whole implementation, so the lowest-scoring domain usually deserves attention before the overall score does. Read it first.",
   "domains": [
     {
       "id": "governance",
       "name": "Governance and sponsorship",
-      "description": "Decision rights, scope, ownership, and executive support.",
-      "recommendation": "Confirm an accountable sponsor, decision rights, scope, and measurable outcomes before solution design.",
+      "description": "Decision rights, scope, ownership, resourcing, and executive support.",
+      "recommendation": "Confirm an accountable sponsor, decision rights, scope, measurable outcomes, and released team capacity before solution design.",
       "questions": [
-        "An accountable executive sponsor is identified and available for decisions.",
-        "The program scope, business outcomes, and success measures are documented.",
-        "Project roles, decision rights, and escalation paths are understood."
+        { "text": "An accountable executive sponsor is identified and available for decisions.", "critical": true, "why": "Without a single accountable sponsor, scope and priority disputes stall and no one can make the trade-off calls a project needs.", "evidence": "A named sponsor who attends gate reviews and signs off on scope and budget decisions." },
+        { "text": "The program scope, business outcomes, and success measures are documented.", "why": "Undocumented scope is a common cause of budget and timeline overrun.", "evidence": "A signed scope statement listing the outcomes and how success will be measured." },
+        { "text": "Project roles, decision rights, and escalation paths are understood.", "why": "Unclear decision rights delay gates and change requests.", "evidence": "A RACI (or equivalent) agreed by the sponsor and the process owners." },
+        { "text": "A realistic budget and schedule are approved, with a contingency for change.", "why": "Plans with no contingency turn ordinary change into crisis.", "evidence": "An approved budget and schedule baseline that names a contingency reserve." },
+        { "text": "Core project-team members have protected, documented time for the project, with their routine responsibilities reassigned or covered rather than simply added to.", "critical": true, "why": "A core team that still carries a full day job is a common reason timelines slip.", "evidence": "Named team members with a documented time allocation and their routine work reassigned or covered — not a verbal 'we'll find time'." },
+        { "text": "A go / no-go decision is planned at the end of each phase.", "critical": true, "why": "Without phase gates, problems migrate to later phases where they cost more to fix.", "evidence": "Scheduled gate reviews with named approvers and written pass criteria." }
       ]
     },
     {
@@ -31,9 +37,11 @@
       "description": "Current-state knowledge and ownership of future-state decisions.",
       "recommendation": "Document priority processes and assign owners who can approve future-state decisions.",
       "questions": [
-        "Core business processes are documented at a level suitable for solution design.",
-        "Process owners can approve changes to the way work will be performed.",
-        "Known pain points and regulatory requirements are linked to target processes."
+        { "text": "Core business processes are documented at a level suitable for solution design.", "why": "A system is hard to design well against processes no one has written down.", "evidence": "Process maps for the priority end-to-end flows (for example order-to-cash, procure-to-pay)." },
+        { "text": "Process owners can approve changes to the way work will be performed.", "critical": true, "why": "If no one can decide the future state, design stalls and defaults to whatever the software does.", "evidence": "Named owners per process with authority to approve future-state decisions." },
+        { "text": "Known pain points and regulatory requirements are linked to target processes.", "why": "Requirements discovered late in testing are expensive to satisfy.", "evidence": "A list of pain points and regulatory needs mapped to the processes that must address them." },
+        { "text": "The boundary between standard configuration and customization is agreed.", "why": "Uncontrolled customization is a common driver of cost, delay, and upgrade pain.", "evidence": "A documented fit/gap rule that says when a gap is adopted, configured, or customized." },
+        { "text": "Each known process gap has a recorded decision (adopt standard, configure, or customize).", "why": "Undecided gaps resurface as change requests during build and testing.", "evidence": "A gap log with a decision and owner for every open item." }
       ]
     },
     {
@@ -42,9 +50,24 @@
       "description": "Data ownership, quality, migration scope, and validation.",
       "recommendation": "Inventory source data, assign owners, and define quality and validation rules before migration planning.",
       "questions": [
-        "Source systems and data owners have been identified.",
-        "Material data-quality issues are known and have assigned remediation actions.",
-        "Migration validation rules and business sign-off responsibilities are defined."
+        { "text": "Source systems and data owners have been identified.", "critical": true, "why": "Migration is hard to plan or validate without knowing where data lives and who owns it.", "evidence": "An inventory of source systems with a named data owner for each dataset." },
+        { "text": "Material data-quality issues are known and have assigned remediation actions.", "why": "Poor data migrated unchanged can undermine downstream reports and decisions.", "evidence": "A data-quality assessment with remediation actions and owners." },
+        { "text": "Migration validation rules and business sign-off responsibilities are defined.", "why": "Without validation rules, bad migrations are often discovered only after go-live.", "evidence": "Written validation rules and a named business approver per dataset." },
+        { "text": "A migration rehearsal and a reconciliation threshold are agreed in advance.", "why": "A dry run surfaces problems a live cutover would otherwise hit.", "evidence": "A rehearsal plan and a target (for example, at least 95% of records reconciled with every exception explained)." },
+        { "text": "Master-data standards (coding, duplicates, ownership) are defined before migration.", "why": "Inconsistent master data can corrupt reporting and automation from day one.", "evidence": "Agreed coding standards and a de-duplication approach with an owner." }
+      ]
+    },
+    {
+      "id": "technology",
+      "name": "Technology and integration readiness",
+      "description": "Integrations, environments, infrastructure, and reporting.",
+      "recommendation": "Identify required integrations and owners, provision separate environments, and map reporting needs to data sources early.",
+      "questions": [
+        { "text": "Required integrations with other systems are identified and owned.", "critical": true, "why": "Integration is a common cause of go-live failure and is often underestimated.", "evidence": "An integration inventory with a technical owner and a data-flow description for each." },
+        { "text": "Separate environments exist for build, test, and production.", "why": "Testing in production can corrupt live data and erode trust in the system.", "evidence": "Distinct build, test, and production environments with a promotion process." },
+        { "text": "Infrastructure, access, and licensing are provisioned for the project timeline.", "why": "Late provisioning blocks build and testing and slips the schedule.", "evidence": "Confirmed licensing, environments, and access aligned to the project plan." },
+        { "text": "There is a plan for interface error handling and monitoring after go-live.", "why": "Silent integration failures after go-live create data gaps that are hard to trace.", "evidence": "An error-handling and monitoring plan for each interface." },
+        { "text": "Reporting and analytics needs are defined and mapped to data sources.", "why": "Reporting is often discovered late, after the data model is fixed.", "evidence": "A list of required reports mapped to the data that must feed them." }
       ]
     },
     {
@@ -53,9 +76,11 @@
       "description": "Acceptance criteria, end-to-end scenarios, and compliance evidence.",
       "recommendation": "Define acceptance criteria and end-to-end scenarios early, including evidence for regulated controls.",
       "questions": [
-        "Business acceptance criteria are defined before configuration begins.",
-        "End-to-end test scenarios include critical operations and regulatory controls.",
-        "A formal method exists to record defects, decisions, approvals, and evidence."
+        { "text": "Business acceptance criteria are defined before configuration begins.", "why": "Building without agreed acceptance criteria makes it hard to say when it is done.", "evidence": "Acceptance criteria per in-scope process, agreed with the owner." },
+        { "text": "End-to-end test scenarios include critical operations and regulatory controls.", "why": "Unit-level testing can miss the hand-offs where real processes break.", "evidence": "End-to-end scenarios covering the critical flows and the regulated steps." },
+        { "text": "A formal method exists to record defects, decisions, approvals, and evidence.", "why": "Without a record, issues recur and audit evidence is hard to produce.", "evidence": "A defect and decision log that is actually used during testing." },
+        { "text": "Access, segregation of duties, and regulatory controls are designed and tested, not left to go-live.", "critical": true, "why": "Controls retro-fitted after go-live are often the ones that fail an audit.", "evidence": "Controls designed, configured, and tested phase by phase with evidence retained." },
+        { "text": "Exit criteria for go-live are agreed in advance (no open critical defects; business sign-off).", "why": "Without exit criteria, go/no-go becomes a judgment call under pressure.", "evidence": "Written go-live exit criteria approved by the sponsor." }
       ]
     },
     {
@@ -64,10 +89,14 @@
       "description": "User participation, training, communications, and support transition.",
       "recommendation": "Reserve user capacity for design and testing, then assign training, communication, and cutover support owners.",
       "questions": [
-        "Representative users are available for design reviews and acceptance testing.",
-        "Training and communication responsibilities are assigned to named owners.",
-        "The organization has a plan for cutover support and post-launch stabilization."
+        { "text": "Representative users are available for design reviews and acceptance testing.", "critical": true, "why": "A system designed without the people who use it often fails at adoption, however good the build.", "evidence": "Named users with protected time for design reviews and testing." },
+        { "text": "Training and communication responsibilities are assigned to named owners.", "why": "Training that is nobody's job is the training that does not happen.", "evidence": "A training and communications plan with named owners and dates." },
+        { "text": "The organization has a plan for cutover support and post-launch stabilization.", "why": "The first weeks after go-live strongly shape whether users trust or abandon the system.", "evidence": "A hypercare / stabilization plan with staffing and a support path." },
+        { "text": "The impact of process changes on roles and workloads has been assessed.", "why": "Unmanaged role change is a common source of resistance and workarounds.", "evidence": "A change-impact assessment per affected role." },
+        { "text": "A rollback or contingency plan exists if go-live criteria are not met at cutover.", "why": "A cutover with no way back forces a bad go-live rather than a safe delay.", "evidence": "A documented rollback plan and the decision point that triggers it." }
       ]
     }
-  ]
+  ],
+  "methodology": "Most statements are drawn from the exit-gate criteria and continuous streams of the DRM Success Framework v1.0. A few — notably team capacity and parts of the technology-and-integration domain (environments, infrastructure, reporting) — were added to complete common ERP-readiness coverage and are informed by market and academic readiness models (Leavitt-diamond process/people/organizational/technology; published six- and sixteen-dimension instruments) rather than taken from the framework; this is a coverage check, not a benchmark. Each domain is scored as (sum of its statement scores ÷ maximum) × 100; the overall score is the average of the six domains. Critical statements and the weakest domain are reported separately so a single weak foundation is not hidden by a strong average.",
+  "limitations": "A structured planning and discussion tool, not an audit, certification, legal opinion, or compliance determination. The bands are not benchmarked against a population of companies."
 }

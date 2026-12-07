@@ -1,12 +1,14 @@
 # ERP Readiness Assessment
 
 A free, self-contained self-assessment for organizations preparing an ERP (Enterprise Resource
-Planning) implementation — written with small and mid-sized manufacturers in mind. Fifteen statements
-across five domains produce a score per domain, an overall readiness band, and a first action for
-each domain.
+Planning) implementation — written with small and mid-sized manufacturers in mind. Thirty-one
+statements across six domains produce a score per domain, an overall readiness band, a prioritized
+"where to start" list, and separate flags for critical foundations and the weakest domain.
 
-It is Template 01 of the openly licensed **DRM Success Framework v1.0**
-(https://drmsolutions.us/resources), packaged here as a small web page you can host or adapt.
+This web tool (**v1.1**) extends **Template 01** of the openly licensed **DRM Success Framework v1.0**
+(https://drmsolutions.us/resources). The deposited Template 01 is a fifteen-statement version; this
+page keeps those statements and adds a technology-and-integration domain, a team-capacity item,
+deeper per-statement guidance, and a richer report (see the changelog below).
 
 ## Run it
 
@@ -17,19 +19,22 @@ It is Template 01 of the openly licensed **DRM Success Framework v1.0**
 
 No build step, no dependencies, no tracking. Answers stay in the browser and are never sent anywhere.
 
-## The five domains
+## The six domains
 
 | Domain | What it checks |
 |---|---|
-| Governance and sponsorship | Decision rights, scope, ownership, executive support |
+| Governance and sponsorship | Decision rights, scope, ownership, resourcing, executive support |
 | Process ownership | Current-state knowledge and ownership of future-state decisions |
 | Data readiness | Data ownership, quality, migration scope, validation |
+| Technology and integration readiness | Integrations, environments, infrastructure, reporting |
 | Testing and controls | Acceptance criteria, end-to-end scenarios, compliance evidence |
 | People and change readiness | User participation, training, communications, support transition |
 
 Each statement is scored 0 (not in place) to 3 (consistently in place). Domain score =
-sum ÷ 9 × 100; overall = average of the five domains. Bands: 85+ advanced readiness · 70–84
-prepared with gaps · 40–69 developing readiness · below 40 foundation needed.
+sum ÷ (3 × number of statements) × 100; overall = average of the six domains. Bands: 85+ advanced
+readiness · 70–84 prepared with gaps · 40–69 developing readiness · below 40 foundation needed. A few
+statements are marked **critical**: if one is scored 0–1 it is listed as a critical gap regardless of
+the overall score, and the weakest domain is highlighted separately.
 
 ## Adapting it
 
@@ -38,8 +43,18 @@ file to translate the assessment or add domains; `assessment.js` needs no change
 
 ## Limitations
 
-A structured discussion tool, not an audit, certification, legal opinion or compliance
+A structured planning and discussion tool, not an audit, certification, legal opinion or compliance
 determination. The bands are not benchmarked against a population of companies.
+
+## Changelog
+
+- **v1.1.0 (2026-12-07):** Added a technology-and-integration domain; expanded to thirty-one
+  statements across six domains; added per-statement "why / looks like" guidance, critical-foundation
+  flags, a weakest-domain highlight and a prioritized action list. Domain coverage was cross-checked
+  against market and academic readiness models — a coverage check, not a benchmark. Statements remain
+  openly licensed and not benchmarked.
+- **v1.0.0 (2026-11-05):** Fifteen statements across five domains (Template 01 of the DRM Success
+  Framework v1.0).
 
 ## Licence and credit
 

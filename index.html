@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ERP Readiness Assessment</title>
+<link rel="icon" href="drm-mark.svg" type="image/svg+xml">
 <meta name="description" content="A free, open, vendor-neutral ERP readiness self-assessment — 31 statements across six domains, with a prioritized action summary. No sign-up; nothing is sent or stored.">
 <link rel="canonical" href="https://venisoft1.github.io/erp-readiness-assessment/">
 <meta property="og:type" content="website">
@@ -21,12 +22,17 @@
 <meta name="twitter:image" content="https://venisoft1.github.io/erp-readiness-assessment/og-card.png">
 <meta name="robots" content="index, follow">
 <style>
-  :root { --teal: #0E4A4E; --brass: #B5883C; --ink: #22262C; --mist: #F4F6F5; --line: #d5dddc; --aqua: #5FA3A0; --control: #767f86; }
+  :root { --teal: #0E4A4E; --brass: #B5883C; --bright: #D4A94E; --ink: #22262C; --mist: #F4F6F5; --line: #d5dddc; --aqua: #5FA3A0; --control: #767f86; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--mist); line-height: 1.5; }
   header { background: var(--teal); color: var(--mist); padding: 32px 16px; }
   main, header > div { max-width: 880px; margin: 0 auto; }
   main { padding: 24px 16px 48px; }
+  .brandrow { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; }
+  .marklogo { background: var(--mist); border-radius: 12px; padding: 6px; display: inline-flex; line-height: 0; box-shadow: 0 1px 3px rgba(0,0,0,.18); flex: none; }
+  .marklogo img { width: 44px; height: 44px; display: block; }
+  .eyebrow { margin: 0 0 3px; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--bright); }
+  .brandrow h1 { margin: 0; }
   h1 { margin: 0 0 8px; font-size: 1.9rem; letter-spacing: -.02em; line-height: 1.15; }
   h2 { color: var(--teal); margin: 0 0 4px; font-size: 1.2rem; }
   h3 { margin: 0 0 6px; font-size: 1.05rem; }
@@ -101,6 +107,7 @@
   .copymsg { font-size: .85rem; color: #5b6470; }
   #copybox { width: 100%; min-height: 150px; margin-top: 10px; font: inherit; font-size: .82rem; padding: 10px; border: 1px solid var(--control); border-radius: 8px; }
   footer { font-size: .8rem; color: #5b6470; max-width: 880px; margin: 0 auto; padding: 0 16px 32px; }
+  .footlogo { height: 38px; width: auto; display: block; margin: 0 0 12px; }
   @keyframes resultsIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   body.results-shown #results { animation: resultsIn .18s ease-out both; }
   @media (prefers-reduced-motion: reduce) {
@@ -113,6 +120,8 @@
     #progwrap, #left, button, .domnav, #copybox, .copymsg { display: none !important; }
     header { background: #fff; color: var(--ink); }
     header, main { padding: 0 16px; }
+    .marklogo { box-shadow: none; padding: 0; }
+    .eyebrow { color: var(--brass); }
     body.results-shown #form, body.results-shown #intro, body.results-shown .diffs { display: none; }
     body.results-shown #results { border: 0; padding: 0; margin: 12px 0 0; }
     body:not(.results-shown) #results { display: none; }
@@ -121,7 +130,13 @@
 </head>
 <body>
 <header><div>
-  <h1>ERP Readiness Assessment</h1>
+  <div class="brandrow">
+    <span class="marklogo"><img src="drm-mark.svg" width="44" height="44" alt=""></span>
+    <div>
+      <p class="eyebrow">DRM Success Framework</p>
+      <h1>ERP Readiness Assessment</h1>
+    </div>
+  </div>
   <p id="intro">Thirty-one statements in six domains. Score each one and get a prioritized, domain-by-domain action summary. Everything runs in this page; nothing is sent or stored.</p>
   <ul class="diffs">
     <li>Vendor-neutral</li>
@@ -138,9 +153,12 @@
   <section id="results" role="region" aria-labelledby="rtitle" hidden></section>
 </main>
 <footer>
+  <img src="drm-logo.svg" alt="DRM Solutions LLC" class="footlogo">
   A planning tool, not an audit, certification, legal opinion or compliance determination. Bands are not
   benchmarked against other companies. Part of the DRM Success Framework v1.0 (Deni Ruben Moreira, CC BY 4.0).
-  Code: MIT licence. For teaching, see the <a href="TEACHING-PROMPTS.md">Campus Prompt Pack</a>.
+  The DRM Solutions name and logo are trademarks of DRM Solutions LLC (see <a href="TRADEMARKS.md">TRADEMARKS</a>);
+  the MIT and CC BY licences do not cover them. Code: MIT licence. For teaching, see the
+  <a href="TEACHING-PROMPTS.md">Campus Prompt Pack</a>.
 </footer>
 <script src="assessment.js"></script>
 </body>

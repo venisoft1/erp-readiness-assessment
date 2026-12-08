@@ -15,7 +15,8 @@ deeper per-statement guidance, and a richer report (see the changelog below).
 - **Online:** https://venisoft1.github.io/erp-readiness-assessment/ (GitHub Pages — this version)
 - **Locally:** download this repository, then in its folder run `python -m http.server 8000` and open
   http://localhost:8000. (Opening `index.html` directly from disk will not load `assessment.json`.)
-- **Your own copy:** fork the repository and enable GitHub Pages on the `main` branch.
+- **Your own copy:** fork the repository and enable GitHub Pages on the `main` branch. If you do,
+  remove or replace the DRM Solutions logo and name (see [Trademarks](#trademarks)).
 
 No build step, no dependencies, no tracking. Answers stay in the browser and are never sent anywhere.
 
@@ -56,6 +57,11 @@ determination. The bands are not benchmarked against a population of companies.
 
 ## Changelog
 
+- **v1.1.8 (2026-12-08):** Branding pass — no change to the statements, scoring or bands, and nothing
+  new is loaded or sent (the added logo files are served from this same repository). Added the DRM
+  Solutions mark to the header and the full lockup to the footer, and a favicon. The DRM Solutions name
+  and logo are trademarks of DRM Solutions LLC and are not covered by the MIT or CC BY licences — see
+  [`TRADEMARKS.md`](TRADEMARKS.md); remove or replace them in a fork.
 - **v1.1.7 (2026-12-08):** Interface polish pass — no change to the statements, scoring or bands, and
   nothing new is loaded or sent. Themed the browser surfaces that normally ship with defaults (text
   selection, the text caret and the scrollbar now use the palette); scores and counts use tabular
@@ -109,5 +115,13 @@ determination. The bands are not benchmarked against a population of companies.
 
 Code: MIT (see `LICENSE`). Assessment content: part of the DRM Success Framework v1.0 by Deni Ruben
 Moreira, CC BY 4.0 — credit "DRM Success Framework v1.0, Deni Ruben Moreira" when you reuse it.
+
+## Trademarks
+
+"DRM Solutions", "DRM Success Framework", and the DRM Solutions logo and mark are trademarks of DRM
+Solutions LLC. The MIT licence (code) and CC BY 4.0 (assessment content) do **not** grant any right to
+use these marks. **If you fork this project, remove or replace the logo files (`drm-mark.svg`,
+`drm-logo.svg`), the favicon, and the DRM Solutions name and mark in `index.html`;** keep the CC BY
+credit for the assessment content. See [`TRADEMARKS.md`](TRADEMARKS.md).
 
 Issues and pull requests are welcome.

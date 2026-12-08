@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 96" width="520" height="96">
+  <title>DRM Solutions LLC logo</title>
+  <!-- mark -->
+  <g>
+    <rect x="0" y="0" width="96" height="96" rx="20" fill="#0E4A4E"/>
+    <rect x="22" y="27" width="34" height="9" rx="4.5" fill="#B5883C"/>
+    <rect x="22" y="43" width="52" height="9" rx="4.5" fill="#F4F6F5"/>
+    <rect x="40" y="59" width="34" height="9" rx="4.5" fill="#B5883C"/>
+    <circle cx="74" cy="47.5" r="6.5" fill="#5FA3A0" stroke="#F4F6F5" stroke-width="2"/>
+  </g>
+  <!-- wordmark -->
+  <text x="118" y="52" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" font-weight="700" fill="#0E4A4E" letter-spacing="1">DRM</text>
+  <text x="216" y="52" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="40" font-weight="300" fill="#B5883C" letter-spacing="1">SOLUTIONS</text>
+  <text x="118" y="78" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#22262C" letter-spacing="0.5">Integrated Digital Transformation for U.S. SMEs</text>
+</svg>

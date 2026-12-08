@@ -56,6 +56,12 @@ determination. The bands are not benchmarked against a population of companies.
 
 ## Changelog
 
+- **v1.1.7 (2026-12-08):** Interface polish pass — no change to the statements, scoring or bands, and
+  nothing new is loaded or sent. Themed the browser surfaces that normally ship with defaults (text
+  selection, the text caret and the scrollbar now use the palette); scores and counts use tabular
+  figures so they line up; the answer options gained a hover state and the buttons gained hover and
+  active states; the page title and the overall-score number were tightened; and the results panel now
+  eases in once when shown (disabled under reduced-motion).
 - **v1.1.6 (2026-12-07):** Shareable-link preview image — no change to the statements, scoring or
   bands, and nothing new is loaded or sent when you use the tool. Added a 1200×630 card image
   (`og-card.png`) referenced by the Open Graph and Twitter Card tags, so a shared link now shows a

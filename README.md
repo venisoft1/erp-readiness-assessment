@@ -56,6 +56,11 @@ determination. The bands are not benchmarked against a population of companies.
 
 ## Changelog
 
+- **v1.1.6 (2026-12-07):** Shareable-link preview image — no change to the statements, scoring or
+  bands, and nothing new is loaded or sent when you use the tool. Added a 1200×630 card image
+  (`og-card.png`) referenced by the Open Graph and Twitter Card tags, so a shared link now shows a
+  branded preview card instead of a plain link. The image is a static file served from the same
+  repository; the tool itself still loads only its own files.
 - **v1.1.5 (2026-12-07):** Shareable-link and discoverability metadata — no change to the statements,
   scoring or bands, and nothing new is loaded or sent. Added a page description plus Open Graph and
   Twitter Card meta tags so a shared link shows a clean title and description preview, and a canonical
